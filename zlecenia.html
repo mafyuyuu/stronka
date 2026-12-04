@@ -1,6 +1,6 @@
-<?php
+<!-- <?php
     $conn = new mysqli('localhost', 'root', '', 'remonty');
-?>
+?> -->
 
 <!DOCTYPE html>
 <html lang="pl">
@@ -34,7 +34,7 @@
                     <input type="number" name="pracownikow" id="pracownikow">
                     <button type="submit">Szukaj firm</button>
                 </form>
-                <?php
+                <!-- <?php
                     // Skrypt 1
                     $query = "SELECT nazwa_firmy, liczba_pracownikow FROM wykonawcy WHERE liczba_pracownikow >= ?";
                     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['pracownikow'])) {
@@ -50,27 +50,27 @@
                         echo "</ul>";
                         $stmt->close();
                     }
-                ?>
+                ?> -->
             </section>
 
             <section id="srodek">
                 <h2>Dla wykonawców</h2>
                 <form action="zlecenia.php" method="post">
                     <select name="miasto" id="miasto">
-                        <?php
+                        <!-- <?php
                             // Skrypt 2
                             $query = "SELECT DISTINCT miasto FROM klienci ORDER BY miasto;";
                             $result = $conn->query($query);
                             while ($row = $result->fetch_assoc()) {
                                 echo '<option value="' . $row['miasto'] . '">' . $row['miasto'] . '</option>';
                             }
-                        ?>
+                        ?> -->
                     </select><br>
                     <input type="radio" name="usluga" id="usluga-malowanie" value="malowanie" checked> <label for="usluga-malowanie">malowanie</label><br>
                     <input type="radio" name="usluga" id="usluga-gipsowanie" value="gipsowanie"> <label for="usluga-gipsowanie">gipsowanie</label><br>
                     <button type="submit">Szukaj klientów</button>
                 </form>
-                <?php
+                <!-- <?php
                     // Skrypt 3
                     $query = "SELECT imie, cena FROM klienci JOIN zlecenia USING(id_klienta) WHERE miasto = ? AND rodzaj = ?";
                     if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['miasto'], $_POST['usluga'])) {
@@ -86,7 +86,7 @@
                         echo "</ul>";
                         $stmt->close();
                     }
-                ?>
+                ?> -->
             </section>
         </main>
 
